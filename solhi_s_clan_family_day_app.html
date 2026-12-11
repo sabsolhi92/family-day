@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solhi's Clan Family Day</title>
+    <!-- Ikon Shortcut Aplikasi untuk Semua Peranti (Android, iOS & Web) -->
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="shortcut icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Solhi's Clan">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#1a1025">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1025;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Kesan kaca (Glassmorphism) untuk kad menu agar gambar latar tetap jelas */
+        .glass-card {
+            background: rgba(20, 14, 38, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(250, 204, 21, 0.55);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+        }
+        .menu-row-card {
+            background: rgba(18, 22, 48, 0.82);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(250, 204, 21, 0.65);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            transition: all 0.2s ease;
+        }
+        .menu-row-card:hover, .menu-row-card:active {
+            background: rgba(30, 36, 72, 0.92);
+            border-color: #facc15;
+            transform: translateY(-1px);
+        }
+        .glass-pill {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        /* Animasi lancar */
+        .fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(250, 204, 21, 0.5);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex justify-center bg-slate-950 text-white">
+
+    <!-- Bekas Utama Aplikasi (Mobile-First Container dengan Gambar Poster sebagai Latar Belakang) -->
+    <div id="app-container" class="relative w-full max-w-md h-screen shadow-2xl overflow-hidden flex flex-col bg-cover bg-top bg-no-repeat"
+         style="background-image: url('latar.png');">
+        
+        <!-- Lapisan gradien halus di bahagian bawah supaya teks & menu lebih menonjol -->
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-black/80 pointer-events-none"></div>
+
+        <!-- Lapisan Header Latar Tetap di Atas (Supaya menu masuk ke belakang header apabila di-scroll ke atas) -->
+        <div class="absolute top-0 left-0 right-0 h-[55vh] z-20 pointer-events-none bg-cover bg-top bg-no-repeat"
+             style="background-image: url('latar.png'); -webkit-mask-image: linear-gradient(to bottom, black 90%, transparent 100%); mask-image: linear-gradient(to bottom, black 90%, transparent 100%);">
+        </div>
+
+        <!-- Bekas Scroll untuk Senarai Menu (Bermula sedikit ke bawah di bawah papan tanda Tarikh) -->
+        <div class="relative z-10 flex-1 overflow-y-auto pt-[56vh] px-4 pb-8">
+            
+            <!-- Senarai Butang Menu Utama (Saiz lebih kecil & padat) -->
+            <nav id="main-menu-list" class="space-y-2 fade-in">
+                <!-- 1. LOCATION -->
+                <button onclick="openSection('location')" class="menu-row-card w-full rounded-xl p-2 flex items-center justify-between text-left group">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-amber-400 text-slate-900 flex items-center justify-center shrink-0 shadow-md">
+                            <i class="fa-solid fa-location-dot text-base"></i>
+                        </div>
+                        <h3 class="text-xs font-extrabold tracking-wide text-white uppercase">LOKASI</h3>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-amber-300/80 text-[11px] mr-1.5 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+
+                <!-- 2. BILIK -->
+                <button onclick="openSection('bilik')" class="menu-row-card w-full rounded-xl p-2 flex items-center justify-between text-left group">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-amber-400 text-slate-900 flex items-center justify-center shrink-0 shadow-md">
+                            <i class="fa-solid fa-bed text-base"></i>
+                        </div>
+                        <h3 class="text-xs font-extrabold tracking-wide text-white uppercase">BILIK</h3>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-amber-300/80 text-[11px] mr-1.5 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+
+                <!-- 3. TENTATIF -->
+                <button onclick="openSection('tentatif')" class="menu-row-card w-full rounded-xl p-2 flex items-center justify-between text-left group">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-amber-400 text-slate-900 flex items-center justify-center shrink-0 shadow-md">
+                            <i class="fa-solid fa-clock text-base"></i>
+                        </div>
+                        <h3 class="text-xs font-extrabold tracking-wide text-white uppercase">TENTATIF</h3>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-amber-300/80 text-[11px] mr-1.5 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+
+                <!-- 4. GAMES -->
+                <button onclick="openSection('games')" class="menu-row-card w-full rounded-xl p-2 flex items-center justify-between text-left group">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-amber-400 text-slate-900 flex items-center justify-center shrink-0 shadow-md">
+                            <i class="fa-solid fa-trophy text-base"></i>
+                        </div>
+                        <h3 class="text-xs font-extrabold tracking-wide text-white uppercase">GAMES</h3>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-amber-300/80 text-[11px] mr-1.5 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+
+                <!-- 5. GAMBAR (Terus ke Google Photos) -->
+                <a href="https://photos.app.goo.gl/DxNRVAVD716xheYc9" target="_blank" rel="noopener noreferrer" class="menu-row-card w-full rounded-xl p-2 flex items-center justify-between text-left group">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-amber-400 text-slate-900 flex items-center justify-center shrink-0 shadow-md">
+                            <i class="fa-solid fa-image text-base"></i>
+                        </div>
+                        <h3 class="text-xs font-extrabold tracking-wide text-white uppercase">GAMBAR</h3>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-amber-300/80 text-[11px] mr-1.5 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+
+                <!-- 6. PIC -->
+                <button onclick="openSection('pic')" class="menu-row-card w-full rounded-xl p-2 flex items-center justify-between text-left group">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-amber-400 text-slate-900 flex items-center justify-center shrink-0 shadow-md">
+                            <i class="fa-solid fa-user-tie text-base"></i>
+                        </div>
+                        <h3 class="text-xs font-extrabold tracking-wide text-white uppercase">PIC</h3>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-amber-300/80 text-[11px] mr-1.5 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </nav>
+
+        </div>
+
+        <!-- Modal Paparan Kandungan Terperinci (Muncul apabila salah satu butang menu ditekan) -->
+        <div id="detail-modal" class="fixed inset-0 z-40 hidden flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4">
+            <div class="glass-card w-full max-w-md rounded-3xl p-4 sm:p-5 max-h-[82vh] flex flex-col fade-in">
+                <!-- Header Modal dengan Butang Kembali -->
+                <div class="flex items-center justify-between border-b border-white/15 pb-3 mb-3 shrink-0">
+                    <button onclick="closeSection()" class="flex items-center gap-2 text-xs font-bold bg-amber-400 text-slate-900 px-3 py-1.5 rounded-xl shadow hover:bg-amber-300 transition">
+                        <i class="fa-solid fa-arrow-left"></i> Menu Utama
+                    </button>
+                    <span id="modal-badge" class="text-xs font-extrabold uppercase tracking-wider text-amber-300">INFO</span>
+                </div>
+                <!-- Kandungan Dinamik -->
+                <div id="content-area" class="overflow-y-auto flex-1 pr-1">
+                    <!-- Kandungan akan dimuatkan oleh JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kotak Mesej Notifikasi (Ganti alert()) -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 z-50 hidden bg-amber-400 text-slate-900 font-bold px-5 py-2.5 rounded-full shadow-2xl text-sm transition-all">
+        <span id="toast-msg">Mesej</span>
+    </div>
+
+    <script>
+        // Data Aplikasi Hari Keluarga
+        const appData = {
+            location: {
+                name: "SB Sunset",
+                address: "Pantai & Resort SB Sunset",
+                mapUrl: "https://maps.app.goo.gl/TojaYPRYhK93QgBe8?g_st=iw",
+                checkin: "25 Disember 2026 (2:00 Petang)",
+                checkout: "27 Disember 2026 (12:00 Tengah Hari)",
+                notes: "Sila berkumpul di lobi utama SB Sunset sebelum agihan kunci bilik."
+            },
+            bilik: [
+                { no: "Room 1", penghuni: "maw family, apai indai, kakak", img: "bilik1.png" },
+                { no: "Room 2", penghuni: "ayan family, yah family, mot family, ader", img: "bilik2.png" },
+                { no: "Room 3", penghuni: "aty family , usu family, eqal wina", img: "bilik3.png" }
+            ],
+            tentatifImg: "tentatif.png",
+            picImg: "pic.png",
+            albumUrl: "https://photos.app.goo.gl/DxNRVAVD716xheYc9",
+            tentatif: [
+                {
+                    tarikh: "25/12 (Jumaat)",
+                    tajuk: "Ketibaan & Free Activity Petang",
+                    icon: "fa-umbrella-beach",
+                    warna: "text-amber-300",
+                    aktiviti: [
+                        { masa: "02:00 PTG", desc: "Ketibaan keluarga & pendaftaran kunci bilik di SB Sunset" },
+                        { masa: "04:30 PTG", desc: "Minum petang santai & Free Activity (mandi pantai / bergambar)" },
+                        { masa: "08:00 MLM", desc: "Makan malam bersama & sesi suai kenal santai" }
+                    ]
+                },
+                {
+                    tarikh: "26/12 (Sabtu)",
+                    tajuk: "Games & BBQ Malam",
+                    icon: "fa-fire-burner",
+                    warna: "text-rose-400",
+                    aktiviti: [
+                        { masa: "08:00 PAGI", desc: "Sarapan pagi & senamrobik keluarga" },
+                        { masa: "09:30 PAGI", desc: "Sukaneka & Games (Kanak-kanak, Orang Besar & Keluarga)" },
+                        { masa: "05:00 PTG", desc: "Sesi bergambar rasmi keluarga (Tema Hijau Mint / Emerald)" },
+                        { masa: "08:00 MLM", desc: "Malam BBQ, penyampaian hadiah & cabutan bertuah" }
+                    ]
+                },
+                {
+                    tarikh: "27/12 (Ahad)",
+                    tajuk: "Kemas & Ready Checkout",
+                    icon: "fa-suitcase-rolling",
+                    warna: "text-emerald-300",
+                    aktiviti: [
+                        { masa: "08:30 PAGI", desc: "Sarapan pagi terakhir & aktiviti bebas" },
+                        { masa: "10:30 PAGI", desc: "Kemas barang & pastikan tiada barang tertinggal" },
+                        { masa: "12:00 TGH", desc: "Ready Checkout, serah kunci & bersurai pulang" }
+                    ]
+                }
+            ],
+            games: {
+                "kanak-kanak": [
+                    { nama: "Lari Bawa Bola Pingpong Dalam Sudu", peserta: "Umur 4 - 12 Tahun", masa: "9:30 Pagi" },
+                    { nama: "Isi Air Dalam Botol Guna Span", peserta: "Kumpulan Kanak-kanak", masa: "10:00 Pagi" },
+                    { nama: "Tiup Belon Sampai Pecah", peserta: "Terbuka Kanak-kanak", masa: "10:30 Pagi" },
+                    { nama: "Musical Chair Ceria", peserta: "Semua Kanak-kanak", masa: "11:00 Pagi" }
+                ],
+                "orang-besar": [
+                    { nama: "Tarik Tali Pantai (Lelaki vs Lelaki)", peserta: "Dewasa Lelaki", masa: "11:30 Pagi" },
+                    { nama: "Baling Belon Air Berpasangan", peserta: "Suami Isteri / Pasangan", masa: "12:00 Tgh" },
+                    { nama: "Kukur Kelapa / Kupas Epal Pantas", peserta: "Dewasa Wanita", masa: "02:30 Ptg" },
+                    { nama: "Teka Berat Buah / Teka Silang Kata", peserta: "Terbuka Dewasa", masa: "03:15 Ptg" }
+                ],
+                "keluarga": [
+                    { nama: "Lari Dalam Guni Berganti-ganti", peserta: "Campuran 1 Keluarga (4 orang)", masa: "03:45 Ptg" },
+                    { nama: "Istana Pasir Paling Kreatif", peserta: "Semua Ahli Keluarga", masa: "04:15 Ptg" },
+                    { nama: "Rantai Getah Guna Straw", peserta: "Setiap Kumpulan Rumah", masa: "04:45 Ptg" }
+                ]
+            },
+            gambar: [
+                { tajuk: "Poster Rasmi Solhi's Clan", tarikh: "25 - 27 Dis 2026", url: "GEM_PHOTO_A32CA505-0818-45C0-862D-815FED63FAC3_L0_001_14612CA1-B593-4470-AAE3-C003EF5591A6_1A2CDA80-7D02-46B0-A69E-8B690C101DE7.png" },
+                { tajuk: "Pemandangan SB Sunset", tarikh: "25 Dis 2026", url: "https://placehold.co/400x300/2a1b42/facc15?text=SB+Sunset+View" },
+                { tajuk: "Sukaneka & Games", tarikh: "26 Dis 2026", url: "https://placehold.co/400x300/1e293b/38bdf8?text=Sukaneka+Keluarga" },
+                { tajuk: "Malam BBQ & Hadiah", tarikh: "26 Dis 2026", url: "https://placehold.co/400x300/3f1d2e/fb7185?text=BBQ+Malam" }
+            ]
+        };
+
+        let currentTab = 'location';
+        let currentGameSubTab = 'kanak-kanak';
+        let currentTentatifDay = 0;
+
+        // Fungsi untuk memaparkan notifikasi toast
+        function showToast(message) {
+            const toast = document.getElementById('toast-box');
+            const msgEl = document.getElementById('toast-msg');
+            msgEl.textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2500);
+        }
+
+        // Tukar gambar latar jika pengguna pilih fail gambar
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('app-container').style.backgroundImage = `url('${e.target.result}')`;
+                    showToast("Gambar latar berjaya dikemas kini!");
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Salin teks alamat ke papan keratan
+        function copyLocation() {
+            const textToCopy = appData.location.mapUrl;
+            const tempInput = document.createElement("input");
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            showToast("Pautan lokasi berjaya disalin!");
+        }
+
+        // Buka paparan terperinci apabila menu ditekan
+        function openSection(tabName) {
+            currentTab = tabName;
+            const badgeMap = {
+                location: 'LOKASI ACARA',
+                bilik: 'AGIHAN BILIK',
+                tentatif: 'TENTATIF PROGRAM',
+                games: 'ACARA SUKANEKA',
+                gambar: 'GALERI FOTO',
+                pic: 'SENARAI PIC'
+            };
+            document.getElementById('modal-badge').textContent = badgeMap[tabName] || tabName.toUpperCase();
+            document.getElementById('detail-modal').classList.remove('hidden');
+            renderContent();
+        }
+
+        // Tutup paparan terperinci dan kembali ke senarai menu utama
+        function closeSection() {
+            document.getElementById('detail-modal').classList.add('hidden');
+        }
+
+        // Tukar Sub-tab Tentatif (25/12, 26/12, 27/12)
+        function setTentatifDay(index) {
+            currentTentatifDay = index;
+            renderContent();
+        }
+
+        // Tukar Sub-tab Games (kanak-kanak, orang-besar, keluarga)
+        function setGameCategory(category) {
+            currentGameSubTab = category;
+            renderContent();
+        }
+
+        // Jana HTML mengikut tab yang dipilih
+        function renderContent() {
+            const container = document.getElementById('content-area');
+            container.classList.remove('fade-in');
+            void container.offsetWidth; // Trigger reflow untuk animasi semula
+            container.classList.add('fade-in');
+
+            if (currentTab === 'location') {
+                container.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between border-b border-white/15 pb-2">
+                            <div>
+                                <span class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">Destinasi Rasmi</span>
+                                <h2 class="text-xl font-extrabold text-white">${appData.location.name}</h2>
+                            </div>
+                            <button onclick="copyLocation()" class="glass-pill px-3 py-1.5 rounded-xl text-xs font-semibold text-amber-300 hover:bg-white/20 transition">
+                                <i class="fa-regular fa-copy mr-1"></i>Salin
+                            </button>
+                        </div>
+
+                        <div class="bg-white/10 rounded-2xl p-3 space-y-2 text-xs">
+                            <div class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-clock text-emerald-400 mt-0.5"></i>
+                                <div>
+                                    <p class="text-white/60">Daftar Masuk (Check-In)</p>
+                                    <p class="font-semibold text-white">${appData.location.checkin}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-door-open text-rose-400 mt-0.5"></i>
+                                <div>
+                                    <p class="text-white/60">Daftar Keluar (Check-Out)</p>
+                                    <p class="font-semibold text-white">${appData.location.checkout}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-white/80 bg-amber-500/20 border border-amber-400/30 rounded-xl p-2.5">
+                            <i class="fa-solid fa-circle-info text-amber-300 mr-1.5"></i>${appData.location.notes}
+                        </p>
+
+                        <div class="pt-1">
+                            <a href="${appData.location.mapUrl}" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-4 rounded-xl text-xs shadow-lg transition">
+                                <i class="fa-solid fa-map-location-dot text-sm"></i> Buka Google Maps
+                            </a>
+                        </div>
+                    </div>
+                `;
+            } 
+            else if (currentTab === 'bilik') {
+                let bilikHtml = appData.bilik.map(b => `
+                    <div class="bg-white/10 rounded-2xl overflow-hidden border border-white/15">
+                        <div class="p-3 flex items-center justify-between border-b border-white/10">
+                            <div>
+                                <h3 class="text-sm font-extrabold text-amber-300">${b.no}</h3>
+                                <p class="text-xs text-white/95 mt-0.5 capitalize">${b.penghuni}</p>
+                            </div>
+                            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/30 text-emerald-200 border border-emerald-400/30 whitespace-nowrap">
+                                25 - 27 Dis
+                            </span>
+                        </div>
+                        <div class="bg-slate-900/60">
+                            <img src="${b.img}" alt="${b.no}" onerror="this.src='https://placehold.co/600x400/1e1b4b/facc15?text=${encodeURIComponent(b.no)}'" class="w-full h-auto object-contain">
+                        </div>
+                    </div>
+                `).join('');
+
+                container.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between border-b border-white/15 pb-2">
+                            <h2 class="text-base font-extrabold text-white"><i class="fa-solid fa-key text-amber-300 mr-2"></i>Senarai Agihan Bilik</h2>
+                            <span class="text-xs text-white/70">${appData.bilik.length} Bilik</span>
+                        </div>
+                        <div class="space-y-3">
+                            ${bilikHtml}
+                        </div>
+                    </div>
+                `;
+            } 
+            else if (currentTab === 'tentatif') {
+                const selectedDay = appData.tentatif[currentTentatifDay];
+                
+                // Butang pilihan hari (25/12, 26/12, 27/12)
+                const dayTabs = appData.tentatif.map((item, idx) => {
+                    const isActive = idx === currentTentatifDay;
+                    return `
+                        <button onclick="setTentatifDay(${idx})" class="flex-1 py-1.5 px-2 rounded-xl text-xs font-bold transition ${isActive ? 'bg-amber-400 text-slate-900 shadow' : 'bg-white/10 text-white/80 hover:bg-white/20'}">
+                            ${item.tarikh.split(' ')[0]}
+                        </button>
+                    `;
+                }).join('');
+
+                const timelineHtml = selectedDay.aktiviti.map(act => `
+                    <div class="relative pl-4 border-l-2 border-amber-400/60 pb-3 last:pb-0">
+                        <div class="absolute -left-[5px] top-1 w-2 h-2 rounded-full bg-amber-300"></div>
+                        <span class="text-[11px] font-bold text-amber-300 block">${act.masa}</span>
+                        <p class="text-xs text-white/95 leading-snug">${act.desc}</p>
+                    </div>
+                `).join('');
+
+                container.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="bg-slate-900/60 rounded-2xl overflow-hidden border border-white/15">
+                            <img src="${appData.tentatifImg}" alt="Tentatif Program" onerror="this.style.display='none'" class="w-full h-auto object-contain">
+                        </div>
+                        <div class="flex gap-1.5">
+                            ${dayTabs}
+                        </div>
+                        <div class="bg-white/10 rounded-2xl p-3 border border-white/10">
+                            <div class="flex items-center gap-2 mb-3 pb-2 border-b border-white/10">
+                                <i class="fa-solid ${selectedDay.icon} ${selectedDay.warna} text-base"></i>
+                                <div>
+                                    <span class="text-[11px] text-white/70 block">${selectedDay.tarikh}</span>
+                                    <h3 class="text-sm font-extrabold text-white">${selectedDay.tajuk}</h3>
+                                </div>
+                            </div>
+                            <div class="space-y-1">
+                                ${timelineHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } 
+            else if (currentTab === 'games') {
+                container.innerHTML = `
+                    <div class="space-y-3 text-center py-6">
+                        <div class="w-16 h-16 rounded-2xl bg-amber-400/20 border border-amber-400/40 text-amber-300 flex items-center justify-center mx-auto shadow-lg">
+                            <i class="fa-solid fa-trophy text-3xl"></i>
+                        </div>
+                        <div class="space-y-1.5">
+                            <h2 class="text-lg font-extrabold text-amber-300 uppercase tracking-wide">GAMES SEDANG DIRANCANG</h2>
+                            <p class="text-sm font-bold text-white max-w-xs mx-auto leading-relaxed">SABAR KAKAK DAN YAH TENGAH PLAN</p>
+                        </div>
+                    </div>
+                `;
+            }
+            else if (currentTab === 'gambar') {
+                container.innerHTML = `
+                    <div class="space-y-3 text-center py-2">
+                        <div class="w-14 h-14 rounded-2xl bg-amber-400/20 border border-amber-400/40 text-amber-300 flex items-center justify-center mx-auto">
+                            <i class="fa-solid fa-images text-2xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-base font-extrabold text-white">Album Google Photos</h2>
+                            <p class="text-xs text-white/75 mt-1">Lihat & muat naik gambar kenangan Solhi's Clan Family Day terus ke album rasmi keluarga.</p>
+                        </div>
+                        <a href="${appData.albumUrl}" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold py-3 px-4 rounded-xl text-xs shadow-lg transition">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Album Gambar
+                        </a>
+                    </div>
+                `;
+            }
+            else if (currentTab === 'pic') {
+                container.innerHTML = `
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between border-b border-white/15 pb-2">
+                            <h2 class="text-base font-extrabold text-white"><i class="fa-solid fa-user-tie text-amber-300 mr-2"></i>Person In Charge (PIC)</h2>
+                        </div>
+                        <div class="bg-slate-900/60 rounded-2xl overflow-hidden border border-white/15">
+                            <img src="${appData.picImg}" alt="Senarai PIC" onerror="this.src='https://placehold.co/600x800/1e1b4b/facc15?text=Senarai+PIC'" class="w-full h-auto object-contain">
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Tambah gambar baharu ke dalam tab Gambar
+        function handleGalleryUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    appData.gambar.unshift({
+                        tajuk: file.name.replace(/\.[^/.]+$/, ""),
+                        tarikh: "Kenangan Baru",
+                        url: e.target.result
+                    });
+                    renderContent();
+                    showToast("Gambar berjaya ditambah ke galeri!");
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Mulakan paparan awal apabila halaman dimuatkan
+        window.onload = function() {
+            // Paparan menu utama sedia digunakan
+        };
+    </script>
+</body>
+</html>
