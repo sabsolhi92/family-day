@@ -88,12 +88,12 @@
         <div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-black/80 pointer-events-none"></div>
 
         <!-- Lapisan Header Latar Tetap di Atas (Supaya menu masuk ke belakang header apabila di-scroll ke atas) -->
-        <div class="absolute top-0 left-0 right-0 h-[55vh] z-20 pointer-events-none bg-cover bg-top bg-no-repeat"
+        <div class="absolute top-0 left-0 right-0 h-[49vh] z-20 pointer-events-none bg-cover bg-top bg-no-repeat"
              style="background-image: url('latar.png'); -webkit-mask-image: linear-gradient(to bottom, black 90%, transparent 100%); mask-image: linear-gradient(to bottom, black 90%, transparent 100%);">
         </div>
 
-        <!-- Bekas Scroll untuk Senarai Menu (Bermula sedikit ke bawah di bawah papan tanda Tarikh) -->
-        <div class="relative z-10 flex-1 overflow-y-auto pt-[56vh] px-4 pb-8">
+        <!-- Bekas Scroll untuk Senarai Menu (Dinaikkan sedikit supaya lebih rapat di bawah papan tanda Tarikh) -->
+        <div class="relative z-10 flex-1 overflow-y-auto pt-[50vh] px-4 pb-8">
             
             <!-- Senarai Butang Menu Utama (Dipendekkan lebarnya & dipusatkan di tengah) -->
             <nav id="main-menu-list" class="w-full max-w-[265px] mx-auto space-y-2 fade-in">
@@ -166,9 +166,9 @@
 
         </div>
 
-        <!-- Modal Paparan Kandungan Terperinci (Muncul apabila salah satu butang menu ditekan) -->
-        <div id="detail-modal" class="fixed inset-0 z-40 hidden flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4">
-            <div class="glass-card w-full max-w-md rounded-3xl p-4 sm:p-5 max-h-[82vh] flex flex-col fade-in">
+        <!-- Modal Paparan Kandungan Terperinci (Memenuhi ruang skrin telefon apabila menu ditekan) -->
+        <div id="detail-modal" class="fixed inset-0 z-40 hidden flex items-center justify-center bg-black/85 backdrop-blur-sm p-0 sm:p-4">
+            <div class="glass-card w-full max-w-md h-[100dvh] sm:h-[90vh] rounded-none sm:rounded-3xl p-4 sm:p-5 flex flex-col fade-in">
                 <!-- Header Modal dengan Butang Kembali -->
                 <div class="flex items-center justify-between border-b border-white/15 pb-3 mb-3 shrink-0">
                     <button onclick="closeSection()" class="flex items-center gap-2 text-xs font-bold bg-amber-400 text-slate-900 px-3 py-1.5 rounded-xl shadow hover:bg-amber-300 transition">
@@ -424,45 +424,13 @@
                 `;
             } 
             else if (currentTab === 'tentatif') {
-                const selectedDay = appData.tentatif[currentTentatifDay];
-                
-                // Butang pilihan hari (25/12, 26/12, 27/12)
-                const dayTabs = appData.tentatif.map((item, idx) => {
-                    const isActive = idx === currentTentatifDay;
-                    return `
-                        <button onclick="setTentatifDay(${idx})" class="flex-1 py-1.5 px-2 rounded-xl text-xs font-bold transition ${isActive ? 'bg-amber-400 text-slate-900 shadow' : 'bg-white/10 text-white/80 hover:bg-white/20'}">
-                            ${item.tarikh.split(' ')[0]}
-                        </button>
-                    `;
-                }).join('');
-
-                const timelineHtml = selectedDay.aktiviti.map(act => `
-                    <div class="relative pl-4 border-l-2 border-amber-400/60 pb-3 last:pb-0">
-                        <div class="absolute -left-[5px] top-1 w-2 h-2 rounded-full bg-amber-300"></div>
-                        <span class="text-[11px] font-bold text-amber-300 block">${act.masa}</span>
-                        <p class="text-xs text-white/95 leading-snug">${act.desc}</p>
-                    </div>
-                `).join('');
-
                 container.innerHTML = `
                     <div class="space-y-3">
+                        <div class="flex items-center justify-between border-b border-white/15 pb-2">
+                            <h2 class="text-base font-extrabold text-white"><i class="fa-solid fa-clock text-amber-300 mr-2"></i>Tentatif Program</h2>
+                        </div>
                         <div class="bg-slate-900/60 rounded-2xl overflow-hidden border border-white/15">
-                            <img src="${appData.tentatifImg}" alt="Tentatif Program" onerror="this.style.display='none'" class="w-full h-auto object-contain">
-                        </div>
-                        <div class="flex gap-1.5">
-                            ${dayTabs}
-                        </div>
-                        <div class="bg-white/10 rounded-2xl p-3 border border-white/10">
-                            <div class="flex items-center gap-2 mb-3 pb-2 border-b border-white/10">
-                                <i class="fa-solid ${selectedDay.icon} ${selectedDay.warna} text-base"></i>
-                                <div>
-                                    <span class="text-[11px] text-white/70 block">${selectedDay.tarikh}</span>
-                                    <h3 class="text-sm font-extrabold text-white">${selectedDay.tajuk}</h3>
-                                </div>
-                            </div>
-                            <div class="space-y-1">
-                                ${timelineHtml}
-                            </div>
+                            <img src="${appData.tentatifImg}" alt="Tentatif Program" onerror="this.src='https://placehold.co/600x800/1e1b4b/facc15?text=Tentatif+Program'" class="w-full h-auto object-contain">
                         </div>
                     </div>
                 `;
